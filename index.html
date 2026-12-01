@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendendo JSON</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #202b45;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            font-size: 35px;
+        }
+
+        header p {
+            margin-top: 10px;
+        }
+
+        nav {
+            background: #34466b;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #80d8ff;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000012;
+        }
+
+        h2 {
+            color: #263e70;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            margin-top: 18px;
+            color: #34466b;
+        }
+
+        pre {
+            background: #202b45;
+            color: #9fffa8;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .destaque {
+            background: #eaf3ff;
+            padding: 15px;
+            border-left: 5px solid #3478db;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+
+        button {
+            background: #263e70;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4266a8;
+        }
+
+        #resultado {
+            background: #eaf3ff;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: #202b45;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        a {
+            color: #2458a6;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 27px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Aprendendo JSON</h1>
+        <p>Conhecendo a sintaxe, os valores e os métodos do JSON</p>
+    </header>
+
+    <nav>
+        <a href="#syntax">JSON Syntax</a>
+        <a href="#values">JSON Values</a>
+        <a href="#parse">JSON Parse</a>
+        <a href="#stringify">JSON Stringify</a>
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>O que é JSON?</h2>
+
+            <p>
+                JSON significa JavaScript Object Notation.
+                É um formato utilizado para armazenar e transmitir
+                dados de maneira organizada e simples.
+            </p>
+
+            <p>
+                Ele é muito utilizado em sites, aplicativos e sistemas
+                para enviar e receber informações entre servidores
+                e programas.
+            </p>
+        </section>
+
+        <section id="syntax">
+            <h2>1. JSON Syntax (Sintaxe JSON)</h2>
+
+            <p>
+                A sintaxe JSON é o conjunto de regras utilizadas
+                para escrever dados no formato JSON.
+                Os dados são organizados em objetos e listas.
+            </p>
+
+            <h3>Principais regras:</h3>
+
+            <ul>
+                <li>Os dados são escritos em pares de chave e valor.</li>
+                <li>As chaves devem estar entre aspas duplas.</li>
+                <li>Os valores são separados das chaves por dois-pontos.</li>
+                <li>Os elementos são separados por vírgulas.</li>
+                <li>Os objetos utilizam chaves { }.</li>
+                <li>As listas utilizam colchetes [ ].</li>
+            </ul>
+
+            <h3>Exemplo de código:</h3>
+
+            <pre><code>{
+    "nome": "Maria",
+    "idade": 20,
+    "cidade": "São Paulo"
+}</code></pre>
+
+            <div class="destaque">
+                <strong>Explicação:</strong>
+                Nesse exemplo, temos um objeto com três informações:
+                nome, idade e cidade.
+            </div>
+        </section>
+
+        <section id="values">
+            <h2>2. JSON Values (Valores JSON)</h2>
+
+            <p>
+                JSON Values são os tipos de valores que podem ser
+                utilizados dentro de um arquivo JSON.
+            </p>
+
+            <h3>Os principais tipos são:</h3>
+
+            <ul>
+                <li><strong>String:</strong> textos entre aspas duplas.</li>
+                <li><strong>Number:</strong> números inteiros ou decimais.</li>
+                <li><strong>Boolean:</strong> valores true ou false.</li>
+                <li><strong>Null:</strong> representa um valor vazio.</li>
+                <li><strong>Object:</strong> conjunto de dados entre { }.</li>
+                <li><strong>Array:</strong> lista de valores entre [ ].</li>
+            </ul>
+
+            <h3>Exemplo de código:</h3>
+
+            <pre><code>{
+    "nome": "João",
+    "idade": 18,
+    "aprovado": true,
+    "nota": 8.5,
+    "observacao": null,
+    "materias": ["Matemática", "Português"]
+}</code></pre>
+
+            <div class="destaque">
+                <strong>Explicação:</strong>
+                O exemplo apresenta diferentes tipos de valores
+                que podem ser armazenados em JSON.
+            </div>
+        </section>
+
+        <section id="parse">
+            <h2>3. JSON Parse</h2>
+
+            <p>
+                JSON.parse() é um método do JavaScript que transforma
+                um texto no formato JSON em um objeto ou valor
+                JavaScript.
+            </p>
+
+            <p>
+                Ele permite acessar e utilizar as informações
+                que estão armazenadas em uma string JSON.
+            </p>
+
+            <h3>Exemplo de código:</h3>
+
+            <pre><code>const texto = '{"nome":"Ana","idade":22}';
+
+const pessoa = JSON.parse(texto);
+
+console.log(pessoa.nome);
+console.log(pessoa.idade);</code></pre>
+
+            <div class="destaque">
+                <strong>Resultado:</strong>
+                Ana e 22.
+                <br>
+                O método converteu o texto JSON em um objeto
+                JavaScript, permitindo acessar seus dados.
+            </div>
+
+            <h3>Teste o JSON Parse:</h3>
+
+            <textarea id="entradaParse">{"nome":"Ana","idade":22}</textarea>
+
+            <button onclick="testarParse()">Executar Parse</button>
+
+            <div id="resultadoParse"></div>
+        </section>
+
+        <section id="stringify">
+            <h2>4. JSON Stringify</h2>
+
+            <p>
+                JSON.stringify() é um método do JavaScript que
+                transforma um objeto ou valor JavaScript em uma
+                string no formato JSON.
+            </p>
+
+            <p>
+                Ele é muito utilizado quando precisamos enviar
+                dados para um servidor ou armazenar informações
+                em formato de texto.
+            </p>
+
+            <h3>Exemplo de código:</h3>
+
+            <pre><code>const pessoa = {
+    nome: "Carlos",
+    idade: 25
+};
+
+const texto = JSON.stringify(pessoa);
+
+console.log(texto);</code></pre>
+
+            <div class="destaque">
+                <strong>Resultado:</strong>
+                {"nome":"Carlos","idade":25}
+                <br>
+                O objeto foi convertido em uma string JSON.
+            </div>
+
+            <h3>Teste o JSON Stringify:</h3>
+
+            <button onclick="testarStringify()">
+                Executar Stringify
+            </button>
+
+            <div id="resultadoStringify"></div>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+
+            <p>
+                O JSON é muito importante no desenvolvimento
+                de sistemas e aplicações. Sua sintaxe permite
+                organizar informações, seus valores representam
+                diferentes tipos de dados, o JSON.parse() transforma
+                textos JSON em valores JavaScript e o
+                JSON.stringify() realiza o processo contrário.
+            </p>
+
+            <p>
+                Aprender esses conceitos ajuda a compreender
+                como os dados são armazenados e compartilhados
+                entre diferentes aplicações.
+            </p>
+        </section>
+
+        <section>
+            <h2>Fontes de pesquisa</h2>
+
+            <ul>
+                <li>
+                    <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+                    target="_blank">
+                    MDN - JSON
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+                    target="_blank">
+                    MDN - JSON.parse()
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+                    target="_blank">
+                    MDN - JSON.stringify()
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Atividade Prática Individual - JSON</p>
+        <p>Desenvolvido para fins educacionais.</p>
+    </footer>
+
+    <script>
+        function testarParse() {
+            const entrada = document.getElementById("entradaParse").value;
+            const resultado = document.getElementById("resultadoParse");
+
+            try {
+                const objeto = JSON.parse(entrada);
+
+                resultado.textContent =
+                    "JSON convertido com sucesso!\n\n" +
+                    JSON.stringify(objeto, null, 4);
+            } catch (erro) {
+                resultado.textContent = "Erro: JSON inválido!";
+            }
+        }
+
+        function testarStringify() {
+            const pessoa = {
+                nome: "Carlos",
+                idade: 25,
+                cidade: "Rio de Janeiro"
+            };
+
+            const texto = JSON.stringify(pessoa, null, 4);
+
+            document.getElementById("resultadoStringify").textContent =
+                texto;
+        }
+    </script>
+
+</body>
+</html>
